@@ -1,0 +1,56 @@
+VERILOG - CODE
+
+module gate(
+  input a,
+  input b,
+  output d,
+  output f,
+  output g,
+  output h,
+  output i,
+  output j,
+  output k
+);
+  assign d = a | b; //or
+  assign f = ~ (a | b);  //nor
+  assign g = a & b; //and
+  assign h = ~ (a & b);  //nand
+  assign i = ~ a; //not
+  assign j = a ^ b;  //xor
+  assign k = ~ (a ^ b);  //nxor
+  
+endmodule
+  
+
+
+TESTBENCH
+
+module gate_tb;
+reg a,b;
+wire d,f,g,h,i,j,k;
+  
+  gate GA (.a(a),
+           .b(b),
+           .d(d),
+           .f(f),
+           .g(g),
+           .h(h),
+           .i(i),
+           .j(j),
+           .k(k)
+           );
+  
+  initial begin
+    $dumpfile("gate.vcd");
+    $dumpvars(0,gate_tb);
+    
+    a=0; b=0; #2
+    a=1; b=0; #2
+    a=0; b=1; #2
+    a=1; b=1; #2
+    
+    $finish;
+    
+  end
+endmodule
+    
